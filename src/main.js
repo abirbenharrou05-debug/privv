@@ -1,3 +1,4 @@
+import { cloudModel } from "./firebase.js";
 import { anonymize, deanonymize } from "./anonymizer.js";
 
 document.querySelector("#app").innerHTML = `
@@ -9,7 +10,10 @@ document.querySelector("#app").innerHTML = `
   <h3>Table de correspondance (reste en local)</h3>
   <pre id="map"></pre>
   <h3>Texte restauré</h3>
-  <pre id="back"></pre>`;
+  <pre id="back"></pre>
+  <hr>
+  <button id="testCloud">Tester le modèle cloud</button>
+  <pre id="cloudOut"></pre>`;
 
 document.querySelector("#go").addEventListener("click", () => {
   const text = document.querySelector("#input").value;
@@ -17,4 +21,14 @@ document.querySelector("#go").addEventListener("click", () => {
   document.querySelector("#anon").textContent = anonymized;
   document.querySelector("#map").textContent = JSON.stringify(mapping, null, 2);
   document.querySelector("#back").textContent = deanonymize(anonymized, mapping);
+});
+document.querySelector("#testCloud").addEventListener("click", async () => {
+  const out = document.querySelector("#cloudOut");
+  out.textContent = "Appel en cours...";
+  try {
+    const r = await cloudModel.generateContent("Dis bonjour en une phrase.");
+    out.textContent = r.response.text();
+  } catch (e) {
+    out.textContent = "Erreur : " + e.message;
+  }
 });

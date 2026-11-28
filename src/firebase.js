@@ -1,0 +1,26 @@
+import { initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAqiKDlBOmo02c4A378sz_2_NOclERPnts",
+  authDomain: "privv-e4604.firebaseapp.com",
+  projectId: "privv-e4604",
+  storageBucket: "privv-e4604.firebasestorage.app",
+  messagingSenderId: "1095451186437",
+  appId: "1:1095451186437:web:c9796926d2c19fff93536c"
+};
+
+const app = initializeApp(firebaseConfig);
+
+// App Check en mode debug (développement local uniquement)
+self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider("cle-recaptcha-provisoire"),
+  isTokenAutoRefreshEnabled: true,
+});
+
+const ai = getAI(app, { backend: new GoogleAIBackend() });
+
+// Modèle cloud : le nom peut changer, voir la note plus bas
+export const cloudModel = getGenerativeModel(ai, { model: "gemini-3.5-flash-lite" });
