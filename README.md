@@ -3,7 +3,7 @@
 PRIVV masks sensitive data **on your device** before a prompt is sent to a cloud AI model, then restores the real values in the answer, locally.
 
 **Live demo:** (https://privv-ruddy.vercel.app/) 
-**Video:** [YOUR YOUTUBE URL]
+**Video:** (https://vimeo.com/1251447209)
 
 ## The problem
 People paste names, emails, phone numbers and ID numbers into AI assistants. That data then leaves their device.
