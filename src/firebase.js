@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
-import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
+import { getAI, getGenerativeModel, GoogleAIBackend , InferenceMode } from "firebase/ai";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAqiKDlBOmo02c4A378sz_2_NOclERPnts",
@@ -27,4 +27,9 @@ initializeAppCheck(app, {
 const ai = getAI(app, { backend: new GoogleAIBackend() });
 
 // Modèle cloud : le nom peut changer, voir la note plus bas
-export const cloudModel = getGenerativeModel(ai, { model: "gemini-3.5-flash-lite" });
+
+
+export const cloudModel = getGenerativeModel(ai, {
+  mode: InferenceMode.PREFER_ON_DEVICE,
+  model: "gemini-3.5-flash-lite",
+});
