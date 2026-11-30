@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
+import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
 
 const firebaseConfig = {
@@ -13,10 +13,14 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 
-// App Check en mode debug (développement local uniquement)
-self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+
+if (location.hostname === "localhost") {
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+}
+
+
 initializeAppCheck(app, {
-  provider: new ReCaptchaV3Provider("cle-recaptcha-provisoire"),
+  provider: new ReCaptchaEnterpriseProvider("6LfIdzkuAAAAABTrwc5Ge8QEbbdVyjj0KzgMfc5M"),
   isTokenAutoRefreshEnabled: true,
 });
 
