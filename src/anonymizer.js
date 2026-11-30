@@ -59,7 +59,7 @@ export function anonymize(text, { extra = [], auto = true } = {}) {
     .sort((a, b) => b.length - a.length);
   for (const name of names) {
     const re = new RegExp(`(?<!\\p{L})${escapeRegExp(name)}(?!\\p{L})`, "gu");
-    result = result.replace(re, () => register("NOM", name));
+    result = result.replace(re, () => register("NAME", name));
   }
 
   return { anonymized: result, mapping };
