@@ -2,7 +2,7 @@
 
 PRIVV masks sensitive data **on your device** before a prompt is sent to a cloud AI model, then restores the real values in the answer, locally.
 
-**Live demo:** [YOUR VERCEL URL]  
+**Live demo:** (https://privv-ruddy.vercel.app/) 
 **Video:** [YOUR YOUTUBE URL]
 
 ## The problem
